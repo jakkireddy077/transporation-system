@@ -1,0 +1,94 @@
+import java.util.*;
+
+abstract class Ride {
+    private String driverName;
+    private String vehicleNumber;
+    private double distance;
+
+    public Ride(String driverName, String vehicleNumber, double distance) {
+        this.driverName = driverName;
+        this.vehicleNumber = vehicleNumber;
+        this.distance = distance;
+    }
+
+    public String getDriverName() {
+        return driverName;
+    }
+
+    public String getVehicleNumber() {
+        return vehicleNumber;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public abstract double calculateFare();
+}
+
+class BikeRide extends Ride {
+    public BikeRide(String driverName, String vehicleNumber, double distance) {
+        super(driverName, vehicleNumber, distance);
+    }
+
+    @Override
+    public double calculateFare() {
+        return getDistance() * 10;
+    }
+}
+
+class CarRide extends Ride {
+    public CarRide(String driverName, String vehicleNumber, double distance) {
+        super(driverName, vehicleNumber, distance);
+    }
+
+    @Override
+    public double calculateFare() {
+        return getDistance() * 20;
+    }
+}
+
+public class RideSharingSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] driverList = {"Nemo", "Vikas", "Raj", "Dhruv"};
+        String[] vehicleList = {"AP01 AB 1234", "AP02 XY 5678", "TG03 PQ 9012", "TG04 MN 3456"};
+        Random random = new Random();
+
+        try {
+            String rideOption = scanner.nextLine().trim().toLowerCase();
+            double rideDistance = scanner.nextDouble();
+
+            if (rideDistance <= 0) {
+                throw new IllegalArgumentException("Distance must be greater than 0.");
+            }
+
+            String chosenDriver = driverList[random.nextInt(driverList.length)];
+            String chosenVehicle = vehicleList[random.nextInt(vehicleList.length)];
+            Ride ride;
+
+            switch (rideOption) {
+                case "bike":
+                    ride = new BikeRide(chosenDriver, chosenVehicle, rideDistance);
+                    break;
+                case "car":
+                    ride = new CarRide(chosenDriver, chosenVehicle, rideDistance);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid ride type. Please choose 'bike' or 'car'.");
+            }
+
+            System.out.println("Mola motortrasportations ");
+            System.out.println("Driver: " + ride.getDriverName());
+            System.out.println("Vehicle No: " + ride.getVehicleNumber());
+            System.out.println("Distance: " + ride.getDistance() + " km");
+            System.out.println("Fare: ₹" + ride.calculateFare());
+            System.out.println(" Thanks for using Mola Services ");
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            scanner.close();
+        }
+    }
+}
